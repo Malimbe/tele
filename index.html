@@ -1,37 +1,33 @@
 <!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Mes chaînes</title>
-<style>
-body{margin:0;background:#10151f;color:#f3f5f8;font-family:sans-serif}
-#liste{padding:30px 48px 60px}h1{font-size:40px;margin:0 0 6px}h2{font-size:26px;margin:30px 0 10px;color:#f2b84b}
-button{font:inherit;color:inherit;border:4px solid transparent;border-radius:10px;background:#232d3f;cursor:pointer}
-.c{width:280px;height:92px;margin:0 14px 14px 0;font-size:24px;vertical-align:top;padding:6px 12px}
-button:hover,button:focus{background:#f2b84b;color:#10151f;border-color:#fff;outline:none}
-#lecteur{display:none;position:fixed;top:0;right:0;bottom:0;left:0;background:#000}
-video{width:100%;height:100%}
-#barre{position:absolute;left:0;right:0;bottom:0;padding:18px 40px;background:rgba(10,14,22,.85)}
-#barre button{font-size:24px;padding:12px 22px;margin-right:12px}#titre{font-size:28px;margin-left:12px}
-</style></head><body>
-<div id="liste"><h1>Mes chaînes</h1></div>
-<div id="lecteur"><video id="v"></video><div id="barre"><button id="retour">Liste</button><button id="prec">Précédente</button><button id="suiv">Suivante</button><span id="titre"></span></div></div>
-<script>
-var C=[{"n":"France 24","g":"Info","u":"https://live.france24.com/hls/live/2037179/F24_FR_HI_HLS/master_5000.m3u8"},{"n":"Africa 24 Sport","g":"Info","u":"https://africa24.vedge.infomaniak.com/livecast/ik:africa24sport/manifest.m3u8"},{"n":"Africanews French","g":"Info","u":"https://cdn-euronews.akamaized.net/live/eds/africanews-fr/25050/index.m3u8"},{"n":"AL24 News","g":"Info","u":"https://cdn.live.easybroadcast.io/abr_corp/66_al24_u4yga6h/corp/66_al24_u4yga6h_240p/chunks.m3u8"},{"n":"BFM Business","g":"Info","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE"},{"n":"BFM Tech & Co","g":"Info","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TECHANDCO/index.m3u8?end=END&start=LIVE"},{"n":"CGTN French","g":"Info","u":"https://francais-liveali.cgtn.com/hls/LSvev95OuFZtKLc6CeKEFYXj220802LSTeV6PO0Ut9r71Uq3k5goCA220802cd/playlist.m3u8"},{"n":"EbS","g":"Info","u":"https://streams.prd.commavservices.eu/live/ebs/index.m3u8"},{"n":"EbS+","g":"Info","u":"https://streams.prd.commavservices.eu/live/ebsplus/index.m3u8"},{"n":"Medi1TV Afrique","g":"Info","u":"https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-afrique_tm7tu45/playlist.m3u8"},{"n":"Medi1TV Maghreb","g":"Info","u":"https://cdn.live.easybroadcast.io/abr_corp/83_medi1tv-maghreb_jnbspmg/playlist.m3u8"},{"n":"Benin Web TV","g":"Afrique","u":"https://stream.beninwebtv.bj/2/live/stream.m3u8"},{"n":"Daabaaru TV","g":"Afrique","u":"https://tv.daabaaru.bj/hls/live.m3u8"},{"n":"Digital Channel","g":"Afrique","u":"https://stream.digitalchannel.bj/live/ds_64de185c18c9d786a760f01e0e592348.m3u8"},{"n":"Dream Channel","g":"Afrique","u":"https://webtv.dreamtv.cm/memfs/e4f1dd84-8a47-4164-add4-d024efd9a1fa.m3u8"},{"n":"Eden TV","g":"Afrique","u":"https://rtmp.edentv.bj/hls/stream.m3u8"},{"n":"Espace TV","g":"Afrique","u":"https://edge11.vedge.infomaniak.com/livecast/ik:espacetv/manifest.m3u8"},{"n":"ICONE TV","g":"Afrique","u":"https://lecteur.iconetv.bj/hls/live/streamafrika.m3u8"},{"n":"RTB","g":"Afrique","u":"https://edge12.vedge.infomaniak.com/livecast/ik:rtblive1_8/manifest.m3u8"},{"n":"RTNB Divertissement","g":"Afrique","u":"https://tv2-stream.rtnb.bi/hls/master.m3u8"},{"n":"RTNB TV","g":"Afrique","u":"https://tv1-stream.rtnb.bi/hls/master.m3u8"},{"n":"TV Al Bayane","g":"Afrique","u":"https://api.albayane.ci/streams/tv/playlist.m3u8"},{"n":"BAM-TV","g":"Autres chaînes","u":"https://bamlive.tv/hls/bamtv.m3u8"},{"n":"Carac 1","g":"Autres chaînes","u":"https://edge13.vedge.infomaniak.com/livecast/ik:event/manifest.m3u8"},{"n":"DBM TV","g":"Autres chaînes","u":"https://dbmtv.vedge.infomaniak.com/livecast/dbmtv/playlist.m3u8"},{"n":"ETV (Guadeloupe)","g":"Autres chaînes","u":"https://edge12.vedge.infomaniak.com/livecast/ik:etvgp/manifest.m3u8"},{"n":"Le Figaro TV Ile-de-France","g":"Autres chaînes","u":"https://figarotv-live.freecaster.com/live/freecaster/figarotv.m3u8"},{"n":"Matele","g":"Autres chaînes","u":"https://live.matele.be/hls/live.m3u8"},{"n":"Monaco Info","g":"Autres chaînes","u":"https://webtv.monacoinfo.com/live/prod/index.m3u8"},{"n":"Savoir media CFTU-DT","g":"Autres chaînes","u":"https://hls.savoir.media/live/stream.m3u8"},{"n":"Tebeo TV","g":"Autres chaînes","u":"https://tebeo.streamakaci.tv/tebeo/tebeo-multi/playlist.m3u8"},{"n":"TiVi5 Monde","g":"Autres chaînes","u":"https://ott.tv5monde.com/Content/HLS/Live/channel(tivi5)/variant.m3u8"},{"n":"TMA","g":"Autres chaînes","u":"https://hls.tmacaraibes.com/live/index.m3u8"},{"n":"TV Monaco","g":"Autres chaînes","u":"https://production-fast-mcrtv.content.okast.tv/channels/2116dc08-1959-465d-857f-3619daefb66b/b702b2b9-aebd-436c-be69-2118f56f3d86/master.m3u8"},{"n":"Zitata TV","g":"Autres chaînes","u":"https://live.zitata.tv/direct-hls/playlist.m3u8"},{"n":"BFM Alsace","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_ALSACE/index.m3u8?end=END&start=LIVE"},{"n":"BFM Cote d'Azur","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NICECOTEDAZUR/index.m3u8?end=END&start=LIVE"},{"n":"BFM DICI Alpes du Sud","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_ALPESDUSUD/index.m3u8?end=END&start=LIVE"},{"n":"BFM DICI Haute-Provence","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_DICI_HAUTEPROVENCE/index.m3u8?end=END&start=LIVE"},{"n":"BFM Grand Lille","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLILLE/index.m3u8?end=END&start=LIVE"},{"n":"BFM Grand Littoral","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFMGRANDLITTORAL/index.m3u8?end=END&start=LIVE"},{"n":"BFM Lyon","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_LYON/index.m3u8?end=END&start=LIVE"},{"n":"BFM Marseille","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_MARSEILLEPROV/index.m3u8?end=END&start=LIVE"},{"n":"BFM Normandie","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_NORMANDIE/index.m3u8?end=END&start=LIVE"},{"n":"BFM Var","g":"BFM régions","u":"https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_TOULONVAR/index.m3u8?end=END&start=LIVE"}];
-var $=function(i){return document.getElementById(i)},v=$('v'),cur=-1,timer,boutons=[];
-function montrer(){$('barre').style.display='block';clearTimeout(timer);timer=setTimeout(function(){if(!v.paused&&v.readyState>2)$('barre').style.display='none'},6000)}
-function jouer(i){cur=(i+C.length)%C.length;$('lecteur').style.display='block';$('titre').textContent=C[cur].n+' : chargement...';
-  v.src=C[cur].u;var p=v.play();if(p&&p.catch)p.catch(function(){});montrer()}
-function ouvrir(i){if(cur<0)history.pushState({lecture:1},'');jouer(i);$('suiv').focus()}
-function fermer(){var i=cur;cur=-1;v.pause();v.removeAttribute('src');v.load();$('lecteur').style.display='none';if(i>=0)boutons[i].focus()}
-v.onplaying=function(){if(cur>=0){$('titre').textContent=C[cur].n;montrer()}};
-v.onerror=function(){if(cur>=0){$('titre').textContent=C[cur].n+' : indisponible, essayez une autre chaîne';montrer()}};
-$('retour').onclick=function(){history.back()};$('prec').onclick=function(){jouer(cur-1)};$('suiv').onclick=function(){jouer(cur+1)};
-window.onpopstate=function(){if(cur>=0)fermer()};$('lecteur').onmousemove=montrer;
-document.onkeydown=function(e){var k=e.keyCode,a=document.activeElement;
-  if(cur>=0){montrer();if(k===38)jouer(cur+1);else if(k===40)jouer(cur-1);else if(k===37||k===39){var b=[$('retour'),$('prec'),$('suiv')];b[(b.indexOf(a)+(k===39?1:2)+3)%3].focus()}else return;e.preventDefault();return}
-  if(k<37||k>40)return;e.preventDefault();var i=boutons.indexOf(a);if(i<0){boutons[0].focus();return}
-  if(k===37||k===39){var n=boutons[i+(k===39?1:-1)];if(n)n.focus();return}
-  var r=a.getBoundingClientRect(),best=null,bs=1e9;for(var j=0;j<boutons.length;j++){var q=boutons[j].getBoundingClientRect(),dy=k===40?q.top-r.top:r.top-q.top;if(dy>10){var s=dy*10+Math.abs(q.left-r.left);if(s<bs){bs=s;best=boutons[j]}}}
-  if(best)best.focus()};
-var g='';for(var i=0;i<C.length;i++){if(C[i].g!==g){g=C[i].g;var t=document.createElement('h2');t.textContent=g;$('liste').appendChild(t)}
-  var b=document.createElement('button');b.className='c';b.textContent=C[i].n;b.onclick=(function(x){return function(){ouvrir(x)}})(i);$('liste').appendChild(b);boutons.push(b)}
-boutons[0].focus();
-</script></body></html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920">
+<title>MONSSIO</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<object id="avplay" type="application/avplayer"></object>
+<video id="video"></video>
+<div id="accueil">
+  <div id="affiche"><img id="affiche-logo" alt=""></div>
+  <div id="ombre-gauche"></div><div id="ombre-bas"></div>
+  <div id="marque">MONSSIO</div>
+  <div id="info">
+    <div id="direct">EN DIRECT</div>
+    <h1 id="titre"></h1>
+    <p id="detail"></p>
+    <p id="aide"></p>
+  </div>
+  <div id="fenetre"><div id="rangees"></div></div>
+</div>
+<div id="bandeau">
+  <div id="bandeau-logo"><img id="logo-plein" alt=""></div>
+  <div id="bandeau-texte"><strong id="nom"></strong><span id="etat"></span></div>
+</div>
+<div id="attente"></div>
+<script src="$WEBAPIS/webapis/webapis.js"></script>
+<script src="chaines.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

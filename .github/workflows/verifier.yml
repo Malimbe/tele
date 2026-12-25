@@ -1,0 +1,23 @@
+name: Verification de nuit
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: verification
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: node outils/verifier.js
+      - name: Enregistrer
+        run: |
+          git config user.name "Malimbe"
+          git config user.email "Malimbe@users.noreply.github.com"
+          git add monssio/chaines.json monssio/etat.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Verification de nuit"
+          git push

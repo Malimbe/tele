@@ -15,7 +15,8 @@ html.tele #video{display:none}
 .lecture #affiche{opacity:0}
 #ombre-gauche{position:absolute;left:0;top:0;width:1320px;height:630px;background:linear-gradient(to right,#0b0c10 0,#0b0c10 61%,rgba(11,12,16,0) 100%)}
 #ombre-bas{position:absolute;left:0;top:380px;width:1920px;height:250px;background:linear-gradient(to top,#0b0c10,rgba(11,12,16,0))}
-#marque{position:absolute;left:96px;top:54px;font-size:38px;font-weight:800;letter-spacing:1px;color:#ffc145}
+#marque{position:absolute;left:96px;top:24px;font-size:38px;font-weight:800;letter-spacing:1px;color:#ffc145}
+#marque img{display:block;height:112px}
 #info{position:absolute;left:96px;top:196px;width:860px}
 #direct.cache{visibility:hidden}
 #direct.film{background:#3a3f4c}
